@@ -1,11 +1,13 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, MapPin, ArrowLeftRight, AlertCircle, LogOut, Landmark } from 'lucide-react';
+import { LayoutDashboard, MapPin, ArrowLeftRight, AlertCircle, LogOut, Landmark, BarChart3, Users, Handshake } from 'lucide-react';
 
 const nav = [
   { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { path: '/parcels', label: 'Land Parcels', icon: MapPin },
   { path: '/transfers', label: 'Transfers', icon: ArrowLeftRight },
   { path: '/encumbrances', label: 'Encumbrances', icon: AlertCircle },
+  { path: '/reports', label: 'Reports & Export', icon: BarChart3 },
+  { path: '/staff', label: 'Staff', icon: Users },
 ];
 
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -48,6 +50,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </Link>
         </nav>
         <div style={{ padding: '0.75rem', borderTop: '1px solid rgba(255,255,255,0.15)' }}>
+          <Link to="/partner" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.5rem 0.9rem', borderRadius: 8, marginBottom: 4, fontSize: '0.82rem', color: '#FFB81C', fontWeight: 600, background: 'rgba(255,184,28,0.1)' }}>
+            <Handshake size={16} /> NLA Partnership
+          </Link>
           <button onClick={logout} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.65rem 0.9rem', borderRadius: 8, width: '100%', background: 'rgba(255,255,255,0.1)', color: 'white', border: 'none', fontWeight: 500, fontSize: '0.9rem' }}>
             <LogOut size={18} /> Sign Out
           </button>

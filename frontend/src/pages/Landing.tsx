@@ -11,6 +11,7 @@ export default function Landing() {
           <span style={{ fontWeight: 800, fontSize: '1.2rem', color: '#1B3A6B' }}>LandRegistry JM</span>
         </div>
         <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+          <Link to="/partner" style={{ color: '#1B3A6B', fontWeight: 600 }}>🏛️ NLA Partnership</Link>
           <Link to="/search" style={{ color: '#64748b', fontWeight: 500 }}>Public Search</Link>
           <Link to="/login" style={{ color: '#64748b', fontWeight: 500 }}>Staff Login</Link>
           <Link to="/login" style={{ background: '#1B3A6B', color: 'white', padding: '0.5rem 1.25rem', borderRadius: 8, fontWeight: 600, fontSize: '0.9rem' }}>Get Started</Link>

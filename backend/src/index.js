@@ -21,6 +21,8 @@ setupAuthRoutes(app);
 app.use('/api/parcels', require('./routes/parcels'));
 app.use('/api/transfers', require('./routes/transfers'));
 app.use('/api/encumbrances', require('./routes/encumbrances'));
+app.use('/api/users', require('./routes/users'));
+app.use('/api/reports', require('./routes/reports'));
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok', service: 'LandRegistry JM', version: '1.0.0' }));
 
