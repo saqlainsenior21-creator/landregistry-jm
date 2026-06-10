@@ -54,7 +54,7 @@ router.get('/summary', authenticate, (req, res) => {
   const byLandUse = db.prepare('SELECT land_use, COUNT(*) as count FROM parcels GROUP BY land_use ORDER BY count DESC').all();
   const byStatus = db.prepare('SELECT status, COUNT(*) as count FROM parcels GROUP BY status').all();
   const transferStats = db.prepare('SELECT status, COUNT(*) as count, COALESCE(SUM(consideration_amount),0) as total FROM transfers GROUP BY status').all();
-  const encumbranceStats = db.prepare('SELECT type, COUNT(*) as count, COALESCE(SUM(amount),0) as total FROM encumbrance_notices WHERE status = "active" GROUP BY type').all();
+  const encumbranceStats = db.prepare("SELECT type, COUNT(*) as count, COALESCE(SUM(amount),0) as total FROM encumbrance_notices WHERE status = 'active' GROUP BY type").all();
   const totalRevenue = db.prepare("SELECT COALESCE(SUM(stamp_duty_paid + transfer_tax_paid + registration_fee), 0) as total FROM transfers WHERE status = 'completed'").get().total;
   res.json({ byParish, byLandUse, byStatus, transferStats, encumbranceStats, totalRevenue });
 });
